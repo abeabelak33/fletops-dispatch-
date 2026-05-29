@@ -955,13 +955,10 @@ tbody td {
 'use strict';
 
 // ─── CONFIG ────────────────────────────────────────────────────
-// Netlify injects these from Environment Variables at build time.
-// Set SUPABASE_URL and SUPABASE_ANON_KEY in Netlify → Site Settings → Environment Variables.
-// For local dev, create a file public/env.js with:
-//   window.__SUPABASE_URL    = 'https://xxx.supabase.co';
-//   window.__SUPABASE_KEY    = 'your-anon-key';
-const SUPABASE_URL  = window.__SUPABASE_URL  || '';
-const SUPABASE_KEY  = window.__SUPABASE_KEY  || '';
+// REPLACE the two values below with your actual Supabase credentials.
+// Find them at: Supabase → your project → Settings → API
+const SUPABASE_URL = 'https://hudwfnhpzfgizmkjovjd.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1ZHdmbmhwemZnaXpta2pvdmpkIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MDA3MjU3NywiZXhwIjoyMDk1NjQ4NTc3fQ.u0tWXXXSbAdJV7dzUWBmUsz88R2tKr0AgpQDpDnSJ5g';
 
 // ─── STATE ─────────────────────────────────────────────────────
 let _supabase    = null;
@@ -1010,11 +1007,9 @@ function clearAuthMessages()  { $('authError').style.display='none'; $('authSucc
 
 // ─── INIT ──────────────────────────────────────────────────────
 async function init() {
-  if (!SUPABASE_URL || !SUPABASE_KEY) {
-    $('setupBanner').classList.remove('hidden');
-    $('authScreen').style.display = 'none';
-    $('appWrapper').classList.add('visible');
-    showToast('⚠️ Supabase credentials missing — see setup banner', true);
+  if (!SUPABASE_URL || SUPABASE_URL.includes('PASTE_YOUR') || !SUPABASE_KEY || SUPABASE_KEY.includes('PASTE_YOUR')) {
+    $('authScreen').style.display = 'flex';
+    showAuthError('⚠️ Supabase credentials not set. Open index.html and replace PASTE_YOUR_SUPABASE_URL_HERE and PASTE_YOUR_SUPABASE_ANON_KEY_HERE with your real keys, then re-upload to GitHub.');
     return;
   }
 
